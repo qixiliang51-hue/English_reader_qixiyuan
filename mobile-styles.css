@@ -1,0 +1,616 @@
+/* 移动端专用样式 */
+.mobile .app-container {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* 移动端顶部导航栏 */
+.mobile-toolbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 0.5rem 1rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.mobile-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.menu-btn, .search-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    padding: 0.5rem;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.menu-btn:hover, .search-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.app-title {
+    color: white;
+    font-size: 1.1rem;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.app-title i {
+    font-size: 1.2rem;
+}
+
+/* 移动端侧边菜单 */
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 300px;
+    height: 100vh;
+    background: white;
+    z-index: 1001;
+    transition: left 0.3s ease;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+}
+
+.mobile-menu.show {
+    left: 0;
+}
+
+.menu-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.close-menu-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.close-menu-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.menu-items {
+    padding: 1rem 0;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.menu-item:hover {
+    background-color: #f8f9fa;
+}
+
+.menu-item i {
+    width: 20px;
+    color: #667eea;
+}
+
+/* 移动端底部导航 */
+.mobile-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 1px solid #e9ecef;
+    display: flex;
+    z-index: 1000;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.75rem 0.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #6c757d;
+}
+
+.nav-item.active {
+    color: #667eea;
+}
+
+.nav-item i {
+    font-size: 1.2rem;
+    margin-bottom: 0.25rem;
+}
+
+.nav-item span {
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+/* 主要内容区域调整 */
+.mobile .main-content {
+    margin-top: 60px;
+    margin-bottom: 80px;
+    padding: 1rem;
+    display: block;
+}
+
+.mobile .reading-panel {
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.mobile .info-panel {
+    width: 100%;
+    position: fixed;
+    top: 60px;
+    right: -100%;
+    width: 100%;
+    height: calc(100vh - 140px);
+    background: white;
+    z-index: 999;
+    transition: right 0.3s ease;
+    overflow-y: auto;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.mobile .info-panel.show {
+    right: 0;
+}
+
+/* 移动端快速操作按钮 */
+.mobile-quick-actions {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.quick-action-btn {
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.quick-action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.quick-action-btn:active {
+    transform: translateY(0);
+}
+
+/* 移动端阅读内容优化 */
+.mobile .reading-content {
+    font-size: 16px;
+    line-height: 1.6;
+    padding: 1rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.mobile .word-highlight {
+    padding: 0.2rem 0.4rem;
+    margin: 0.1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-block;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: 1px solid #dee2e6;
+}
+
+.mobile .word-highlight:hover {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    border-color: #2196f3;
+    transform: scale(1.05);
+}
+
+.mobile .word-highlight.selected {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-color: #667eea;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+/* 移动端单词详情优化 */
+.mobile .word-details {
+    padding: 1rem;
+}
+
+.mobile .word-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.mobile .word-header h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #333;
+}
+
+.word-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.mobile .word-content {
+    padding: 1rem 0;
+}
+
+.mobile .phonetic {
+    background: #f8f9fa;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    text-align: center;
+    font-family: 'Courier New', monospace;
+    color: #666;
+}
+
+.mobile .definition, .mobile .example {
+    margin-bottom: 1.5rem;
+}
+
+.mobile .definition h4, .mobile .example h4 {
+    color: #667eea;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+}
+
+.mobile .definition p, .mobile .example p {
+    margin: 0;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* 移动端生词本优化 */
+.mobile .vocabulary-panel {
+    padding: 1rem;
+}
+
+.mobile .vocabulary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.mobile .vocabulary-header h3 {
+    margin: 0;
+    color: #333;
+}
+
+.mobile .vocab-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+    transition: all 0.2s;
+}
+
+.mobile .vocab-item:hover {
+    background: #e9ecef;
+    transform: translateX(5px);
+}
+
+.mobile .vocab-word {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.25rem;
+}
+
+.mobile .vocab-remove {
+    color: #dc3545;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.mobile .vocab-remove:hover {
+    background-color: #f8d7da;
+}
+
+/* 移动端统计信息优化 */
+.mobile .reading-stats {
+    padding: 1rem;
+}
+
+.mobile .reading-stats h3 {
+    color: #333;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.mobile .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.mobile .stat-item {
+    text-align: center;
+    padding: 1rem;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 12px;
+    border: 1px solid #dee2e6;
+}
+
+.mobile .stat-label {
+    display: block;
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-bottom: 0.5rem;
+}
+
+.mobile .stat-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #667eea;
+}
+
+/* 移动端模态框优化 */
+.mobile .modal {
+    padding: 1rem;
+}
+
+.mobile .modal-content {
+    width: 100%;
+    max-width: 400px;
+    margin: 2rem auto;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.mobile .modal-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.mobile .modal-header h3 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.mobile .modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.mobile .modal-close:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.mobile .modal-body {
+    padding: 1.5rem;
+}
+
+.mobile .setting-group {
+    margin-bottom: 1.5rem;
+}
+
+.mobile .setting-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.mobile .setting-group input[type="range"] {
+    width: 100%;
+    margin-bottom: 0.5rem;
+}
+
+.mobile .setting-group select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+/* 移动端状态栏优化 */
+.mobile .status-bar {
+    position: fixed;
+    bottom: 80px;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 0.5rem 1rem;
+    border-top: 1px solid #e9ecef;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: #6c757d;
+    z-index: 999;
+}
+
+.mobile .progress-bar {
+    flex: 1;
+    height: 4px;
+    background: #e9ecef;
+    border-radius: 2px;
+    margin: 0 1rem;
+    overflow: hidden;
+}
+
+.mobile .progress-fill {
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    transition: width 0.3s ease;
+}
+
+/* 移动端菜单遮罩 */
+.menu-open::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}
+
+/* 移动端响应式调整 */
+@media (max-width: 480px) {
+    .mobile .main-content {
+        padding: 0.5rem;
+    }
+    
+    .mobile .reading-content {
+        padding: 0.75rem;
+        font-size: 15px;
+    }
+    
+    .mobile .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+    
+    .mobile .quick-action-btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.85rem;
+    }
+    
+    .mobile .mobile-menu {
+        width: 280px;
+    }
+}
+
+/* 移动端触摸优化 */
+.mobile * {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.mobile .word-highlight {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* 移动端滚动优化 */
+.mobile .reading-content,
+.mobile .info-panel {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+}
+
+/* 移动端动画优化 */
+.mobile .word-highlight,
+.mobile .vocab-item,
+.mobile .quick-action-btn {
+    will-change: transform;
+}
+
+/* 移动端深色主题支持 */
+@media (prefers-color-scheme: dark) {
+    .mobile .mobile-menu,
+    .mobile .info-panel,
+    .mobile .modal-content,
+    .mobile .reading-content {
+        background: #1a1a1a;
+        color: #ffffff;
+    }
+    
+    .mobile .word-highlight {
+        background: #2d2d2d;
+        border-color: #404040;
+        color: #ffffff;
+    }
+    
+    .mobile .word-highlight:hover {
+        background: #3d3d3d;
+        border-color: #667eea;
+    }
+    
+    .mobile .stat-item {
+        background: #2d2d2d;
+        border-color: #404040;
+    }
+    
+    .mobile .vocab-item {
+        background: #2d2d2d;
+        border-color: #404040;
+    }
+    
+    .mobile .vocab-item:hover {
+        background: #3d3d3d;
+    }
+}

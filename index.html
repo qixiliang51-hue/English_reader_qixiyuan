@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="theme-color" content="#4f46e5">
+    <title>English Reader - 英语阅读学习器</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="mobile-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192x192.png">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 移动端顶部导航栏 -->
+        <header class="toolbar mobile-toolbar">
+            <div class="mobile-nav">
+                <button id="menuBtn" class="menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="app-title">
+                    <i class="fas fa-book-open"></i>
+                    English Reader
+                </h1>
+                <button id="searchBtn" class="search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            
+            <!-- 移动端侧边菜单 -->
+            <div class="mobile-menu" id="mobileMenu">
+                <div class="menu-header">
+                    <h3>菜单</h3>
+                    <button id="closeMenuBtn" class="close-menu-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="menu-items">
+                    <button class="menu-item" data-action="openFile">
+                        <i class="fas fa-folder-open"></i>
+                        打开文件
+                    </button>
+                    <button class="menu-item" data-action="saveProgress">
+                        <i class="fas fa-save"></i>
+                        保存进度
+                    </button>
+                    <button class="menu-item" data-action="vocabulary">
+                        <i class="fas fa-bookmark"></i>
+                        生词本
+                    </button>
+                    <button class="menu-item" data-action="settings">
+                        <i class="fas fa-cog"></i>
+                        设置
+                    </button>
+                    <button class="menu-item" data-action="about">
+                        <i class="fas fa-info-circle"></i>
+                        关于
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 左侧阅读区域 -->
+            <div class="reading-panel">
+                <div class="reading-header">
+                    <div class="file-info">
+                        <span id="fileName">未选择文件</span>
+                        <span id="fileProgress" class="progress-text">0%</span>
+                    </div>
+                    <div class="reading-controls">
+                        <button id="prevPageBtn" class="btn btn-sm">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button id="nextPageBtn" class="btn btn-sm">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="reading-content" id="readingContent">
+                    <div class="welcome-message">
+                        <i class="fas fa-book-open fa-3x"></i>
+                        <h2>欢迎使用 English Reader</h2>
+                        <p>点击"打开文件"开始您的英语阅读之旅</p>
+                        <p>支持点击单词查看释义和发音</p>
+                        <div class="demo-text">
+                            <h3>示例文本：</h3>
+                            <p>点击下面的单词试试看：</p>
+                            <div class="demo-words">
+                                <span class="word-highlight" data-word="hello">Hello</span>
+                                <span class="word-highlight" data-word="world">world</span>
+                                <span class="word-highlight" data-word="beautiful">beautiful</span>
+                                <span class="word-highlight" data-word="learning">learning</span>
+                                <span class="word-highlight" data-word="experience">experience</span>
+                            </div>
+                        </div>
+                        
+                        <!-- 移动端快速操作 -->
+                        <div class="mobile-quick-actions">
+                            <button class="quick-action-btn" id="quickOpenFile">
+                                <i class="fas fa-folder-open"></i>
+                                快速打开文件
+                            </button>
+                            <button class="quick-action-btn" id="quickSample">
+                                <i class="fas fa-play"></i>
+                                查看示例
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧信息面板 -->
+            <div class="info-panel" id="infoPanel">
+                <!-- 单词详情 -->
+                <div class="word-details" id="wordDetails" style="display: none;">
+                    <div class="word-header">
+                        <h3 id="selectedWord">单词</h3>
+                        <div class="word-actions">
+                            <button id="playAudioBtn" class="btn btn-sm btn-outline">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                            <button id="addToVocabBtn" class="btn btn-sm btn-primary">
+                                <i class="fas fa-plus"></i>
+                                添加到生词本
+                            </button>
+                        </div>
+                    </div>
+                    <div class="word-content">
+                        <div class="phonetic">
+                            <span id="wordPhonetic">音标</span>
+                        </div>
+                        <div class="definition">
+                            <h4>释义：</h4>
+                            <p id="wordDefinition">释义内容</p>
+                        </div>
+                        <div class="example">
+                            <h4>例句：</h4>
+                            <p id="wordExample">例句内容</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 生词本 -->
+                <div class="vocabulary-panel" id="vocabularyPanel" style="display: none;">
+                    <div class="vocabulary-header">
+                        <h3>我的生词本</h3>
+                        <button id="closeVocabBtn" class="btn btn-sm btn-outline">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="vocabulary-list" id="vocabularyList">
+                        <!-- 生词列表将在这里动态生成 -->
+                    </div>
+                </div>
+
+                <!-- 阅读统计 -->
+                <div class="reading-stats">
+                    <h3>阅读统计</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">已读字数</span>
+                            <span class="stat-value" id="wordsRead">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">生词数量</span>
+                            <span class="stat-value" id="vocabCount">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">阅读时间</span>
+                            <span class="stat-value" id="readingTime">0分钟</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 底部状态栏 -->
+        <footer class="status-bar">
+            <div class="status-left">
+                <span id="currentPosition">位置: 0</span>
+            </div>
+            <div class="status-center">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+            <div class="status-right">
+                <span id="totalWords">总字数: 0</span>
+            </div>
+        </footer>
+
+        <!-- 移动端底部导航 -->
+        <nav class="mobile-bottom-nav">
+            <button class="nav-item active" data-panel="reading">
+                <i class="fas fa-book-open"></i>
+                <span>阅读</span>
+            </button>
+            <button class="nav-item" data-panel="vocabulary">
+                <i class="fas fa-bookmark"></i>
+                <span>生词本</span>
+            </button>
+            <button class="nav-item" data-panel="stats">
+                <i class="fas fa-chart-bar"></i>
+                <span>统计</span>
+            </button>
+            <button class="nav-item" data-panel="settings">
+                <i class="fas fa-cog"></i>
+                <span>设置</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- 模态框 -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>设置</h3>
+                <button class="modal-close" id="closeSettingsBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <label>字体大小</label>
+                    <input type="range" id="fontSizeSlider" min="12" max="24" value="16">
+                    <span id="fontSizeValue">16px</span>
+                </div>
+                <div class="setting-group">
+                    <label>行间距</label>
+                    <input type="range" id="lineHeightSlider" min="1.2" max="2.0" step="0.1" value="1.5">
+                    <span id="lineHeightValue">1.5</span>
+                </div>
+                <div class="setting-group">
+                    <label>主题</label>
+                    <select id="themeSelect">
+                        <option value="light">浅色主题</option>
+                        <option value="dark">深色主题</option>
+                        <option value="sepia">护眼模式</option>
+                    </select>
+                </div>
+                <div class="setting-group">
+                    <label>触摸灵敏度</label>
+                    <input type="range" id="touchSensitivitySlider" min="1" max="5" value="3">
+                    <span id="touchSensitivityValue">3</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 关于模态框 -->
+    <div class="modal" id="aboutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>关于 English Reader</h3>
+                <button class="modal-close" id="closeAboutBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="about-content">
+                    <h4>版本信息</h4>
+                    <p>English Reader v2.0.0</p>
+                    <p>支持桌面端和移动端</p>
+                    
+                    <h4>功能特点</h4>
+                    <ul>
+                        <li>📱 响应式设计，支持手机、平板、电脑</li>
+                        <li>📖 英文文本阅读和单词查询</li>
+                        <li>🔤 生词本管理和学习统计</li>
+                        <li>⚙️ 个性化设置和主题切换</li>
+                        <li>💾 离线使用和数据本地存储</li>
+                    </ul>
+                    
+                    <h4>技术支持</h4>
+                    <p>使用现代Web技术构建，无需安装任何软件</p>
+                    <p>兼容所有现代浏览器和移动设备</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 文件输入 -->
+    <input type="file" id="fileInput" accept=".txt" style="display: none;">
+
+    <!-- 移动端手势检测 -->
+    <div class="touch-overlay" id="touchOverlay"></div>
+
+    <script src="mobile-version.js"></script>
+</body>
+</html>
